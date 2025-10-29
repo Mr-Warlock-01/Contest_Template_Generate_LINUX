@@ -1,0 +1,249 @@
+\section{Setup}
+\subsection{\small Sublime Build  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/5fd047bd_01-Sublime_Build.cpp}
+
+\vspace{-4.5mm}
+% \vspace{-1em}
+\begin{minted}[breaklines,frame=none,framesep=0pt]{json}
+"shell_cmd": "g++ -std=c++17 -o \"$file_base_name\" \"$file\" && timeout 2.5s ./\"$file_base_name\" < input.txt > output.txt",
+"file_regex": "^(..[^:]*):([0-9]+):?([0-9]+)?:? (.*)$",
+"working_dir": "${file_path}",
+"selector": "source.c, source.c++"
+\end{minted}
+
+
+\section{Stress Testing}
+\subsection{\small Input Gen  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/85ea9216_01-Input_Gen.cpp}
+
+\subsection{\small Bash Script  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/330a0c89_02-Bash_Script.cpp}
+
+% \vspace{0.2em}
+\vspace{-2.5mm}
+\begin{minted}[breaklines,frame=none,framesep=0pt]{bash}
+set -e
+g++ code.cpp -o code
+g++ gen.cpp -o gen
+g++ brute.cpp -o brute
+for((i = 1; ; ++i)); do
+    ./gen $i > input_file
+    ./code < input_file > myAnswer
+    ./brute < input_file > correctAnswer
+    diff -Z myAnswer correctAnswer > /dev/null || break
+    echo "Passed test: "  $i
+done
+echo "WA on the following test:"
+cat input_file
+echo "Your answer is:"
+cat myAnswer
+echo "Correct answer is:"
+cat correctAnswer
+\end{minted}
+
+
+\section{Number Theory}
+\subsection{\small Euler Totient Function  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/dff4106a_01-Euler_Totient_Function.cpp}
+
+\subsection{\small Phi 1 to N  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/e041fd50_02-Phi_1_to_N.cpp}
+
+\subsection{\small Segmented Sieve  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/ba08537e_03-Segmented_Sieve.cpp}
+
+\subsection{\small Extended GCD  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/60e1dd0a_04-Extended_GCD.cpp}
+
+\subsection{\small Linear Diophantine Equation  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/c25df717_05-Linear_Diophantine_Equation.cpp}
+
+\subsection{\small Modular Inverse using EGCD  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/2a1321e1_06-Modular_Inverse_using_EGCD.cpp}
+
+\subsection{\small Exclusion DP  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/92eb746e_07-Exclusion_DP.cpp}
+
+{\small
+Here, 
+$f[i]$ = how many pairs/k-tuple such that their gcd is $i$ or it’s multiple (count of pairs those are divisible by $i$). \\ 
+$g[i]$ = how many pairs/k-tuple such that their gcd is $i$. \\ 
+$g[i]$ = $f[i] - \sum_{i \mid j} g[j]$. \\
+
+\medskip
+
+\textbf{Sum of all pair gcd:} \\
+
+We know, how many pairs are there such that their gcd is $i$ for every $i$ (1 to $n$). So now,  
+$\sum_{i=1}^{n} g[i] * i$. \\
+
+\medskip
+
+\textbf{Sum of all pair lcm (i = 1, j = 1):} \\
+We know, 
+$\text{lcm}(a, b) = \frac{a * b}{\text{gcd}(a,b)}$. \\
+\medskip
+
+Now, $f[i]$ = All pair product sum of those, whose gcd is $i$ or it’s multiple. \\ 
+$g[i]$ = All pair product sum of those, whose gcd is $i$. \\
+
+$\text{Ans} = \sum_{i=1}^{n} \frac{g[i]}{i}$. \\
+\medskip
+
+All pair product sum = $(a_1 + a_2 + \cdots + a_n) * (a_1 + a_2 + \cdots + a_n)$
+}
+
+\subsection{\small Legendres Formula  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/e99ebf93_09-Legendres_Formula.cpp}
+
+\subsection{\small Binary Expo  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/62e6b039_10-Binary_Expo.cpp}
+
+\subsection{\small Digit Sum of 1 to N  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/51108776_11-Digit_Sum_of_1_to_N.cpp}
+
+\subsection{\small Pollard Rho  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/8fab8346_12-Pollard_Rho.cpp}
+
+\subsection{\small [Problem] How Many Bases - UVa  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/21a63c4d_13-_Problem__How_Many_Bases_-_UVa.cpp}
+
+\subsection{\small [Problem] Power Tower - CF  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/76c19d10_14-_Problem__Power_Tower_-_CF.cpp}
+
+\subsection{\small Formula and Properties  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/31953afc_15-Formula_and_Properties.cpp}
+
+{\small
+\begin{itemize}
+\item $\phi(n) = n \cdot \frac{p_1 - 1}{p_1} \cdot \frac{p_2 - 1}{p_2} \cdots$
+\item $\phi(p^e) = p^e - \frac{p^e}{p} = p^e \cdot \frac{p-1}{p}$
+\item For $n > 2$, $\phi(n)$ is always even.
+\item $\sum_{d \mid n} \phi(d) = n$
+\item NOD: $(e_1 + 1) \cdot (e_2 + 1) \cdots$
+\item SOD: $\frac{p_1^{e_1 + 1} - 1}{p_1 - 1} \cdot \frac{p_2^{e_2 + 1} - 1}{p_2 - 1} \cdots$
+\item $\log(a \cdot b) = \log(a) + \log(b)$
+\item $\log(a^x) = x \cdot \log(a)$
+\item $\log_a(x) = \frac{\log_b(x)}{\log_b(a)}$
+\item \textbf{Digit Count of n: } $\lfloor \log_{10}(n) \rfloor + 1$
+\item \textbf{Arithmetic Progression Sum: } $\frac{n}{2} \cdot (a + p), \quad \frac{n}{2} \cdot (2a + (n-1)d)$
+\item \textbf{Geometric Sum: } $S_n = a \cdot \frac{r^n - 1}{r - 1}$
+\item $(1^2 + 2^2 + \cdots + n^2) = \frac{n (n + 1) (2n + 1)}{6}$
+\item $(1^3 + 2^3 + \cdots + n^3) = \frac{n^2 (n + 1)^2}{4}$
+\item $(2^2 + 4^2 + \cdots + (2n)^2) = \frac{2 n (n + 1) (2n + 1)}{3}$
+\item $(1^2 + 3^2 + \cdots + (2n - 1)^2) = \frac{n (2n - 1) (2n + 1)}{3}$
+\item $(2^3 + 4^3 + \cdots + (2n)^3) = 2 n^2 (n + 1)^2$
+\item $(1^3 + 3^3 + \cdots + (2n - 1)^3) = n^2 (2n^2 - 1)$
+\item For any number $n$ and bases $> \sqrt{n}$, there will be no representation where the number contains 0 at its second least significant digit. So it is enough to check for bases $\le \sqrt{n}$.
+\item For some $x$ and $y$, let's try to find all $m$ such that $x \bmod m \equiv y \bmod m$. We can rearrange the equation into $(x - y) \equiv 0 \pmod{m}$. Thus, if $m$ is a factor of $|x - y|$, then $x$ and $y$ will be equal modulo $m$.
+\end{itemize}
+}
+
+
+\section{Combinatorics and Probability}
+\subsection{\small Combinations  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/b132a228_01-Combinations.cpp}
+
+\subsection{\small nCr for any mod  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/b28a6eca_02-nCr_for_any_mod.cpp}
+
+\subsection{\small nCk without mod in O(r)  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/2d37d461_03-nCk_without_mod_in_O_r_.cpp}
+
+\subsection{\small Lucas Theorem  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/5ee584a7_04-Lucas_Theorem.cpp}
+
+\subsection{\small Catalan Number  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/a5d66129_05-Catalan_Number.cpp}
+
+\subsection{\small Derangement  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/9e055c1e_06-Derangement.cpp}
+
+\subsection{\small Stars and Bars Theorem  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/24280e14_07-Stars_and_Bars_Theorem.cpp}
+
+\vspace{-4.5mm}
+{\small
+\begin{itemize}
+% \vspace{-1.5em}
+\item Find the number of $k$-tuples of non-negative integers whose sum is $n$. \quad $\binom{n+k-1}{n}$
+\item Find the number of $k$-tuples of non-negative integers whose sum is $\le n$. \quad $\binom{n+k}{k}$
+\item Combination with Repetition (choose $k$ elements from $n$ objects, same element can be chosen multiple times). \quad $\binom{n+k-1}{k}$
+\item How many ways to go from $(0,0)$ to $(n,m)$. \quad $\binom{n+m}{m}$
+\end{itemize}\medskip\medskip\medskip
+\textbf{Pascals Triangle is equivalent to nCr:}
+\begin{center}
+\includegraphics[width=0.7\linewidth]{images/pascals-triangle.png}
+\end{center}
+}
+
+
+\subsection{\small Properties of Pascal's Triangle  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/64e9c81e_09-Properties_of_Pascal_s_Triangle.cpp}
+
+\vspace{-4.5mm}
+\begin{itemize}
+% \vspace{-1.5em}
+\item $(a+b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{\,n-k}$ 
+\item $(k+1)^n = \sum_{i=0}^{n} k^i \cdot \binom{n}{i}$ 
+\item $\displaystyle \sum_{i=0}^{n} \binom{n}{i} = 2^n$ 
+\item $\binom{k}{n} = \frac{k}{n} \binom{k-1}{n-1}$ 
+\item $\displaystyle \sum_{k=0}^{m} \binom{n+k}{k} = \binom{n+m+1}{m}$ 
+\item $\binom{n}{0}^2 + \binom{n}{1}^2 + \cdots + \binom{n}{n}^2 = \binom{2n}{n}$
+\item $1\binom{n}{1} + 2\binom{n}{2} + \cdots + n\binom{n}{n} = n \, 2^{\,n-1}$ 
+\end{itemize}
+
+\subsection{\small Contribution Technique  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/b6ccdaa3_11-Contribution_Technique.cpp}
+
+\vspace{-1.5mm}
+{\small
+\textbf{Rule: Calculate the contribution of each element separately.}
+\begin{itemize}
+\item Sum of all pair sums: $\sum_{i=1}^{n} \sum_{j=1}^{n} (a_i + a_j)$\\
+Every element will be added $2n$ times.
+$\sum_{i=1}^{n} (2 \times n \times a_{i}) = 2 \times n \times \sum_{i=1}^{n} a_{i}.$
+\item Sum of all subarray sums — \\
+$\sum_{i=1}^{n} \left(a_{i} \times i \times (n - i + 1)\right).$
+\item Sum of all Subsets sums —
+$\sum_{i=1}^{n} \left(2^{n-1} \times a_{i}\right).$
+\item Product of all pair product —
+$\prod_{i=1}^{n} \left(a_{i}^{2 \times n}\right).$
+\item XOR of subarray XORS — How many subarrays does an element have? ($i \cdot (n - i + 1)$ times). If subarray count is odd then this element can contribute in total XORs.
+\item Sum of max minus min over all subset — Sort the array. $Min = 2^{\,n-i}, \ Max = 2^{\,i-1}$. $\sum_{i=1}^{n} \big(a_i \cdot 2^{\,i-1} - a_i \cdot 2^{\,n-i}\big)$
+\item Sum using bits —
+$\sum_{k=0}^{30} \left(cnt_{k}[1] \times 2^{k}\right).$
+\item Sum of Pair XORs — XOR will 1 if two bits
+are different
+$\sum_{k=0}^{30} \left(cnt_{k}[0] \times cnt_{k}[1] \times 2^{k}\right).$
+\item Sum of Pair ANDs — 
+$\sum_{k=0}^{30} \left(cnt_{k}[1]^2 \times 2^{k}\right).$
+\item Sum of Pair ORs — \\
+$\sum_{k=0}^{30} \left( \left( cnt_{k}[1]^{2} + 2 \times cnt_{k}[1] \times cnt_{k}[0] \right) \times 2^{k} \right).$
+\item Sum of Subset XORs — where $cnt0 != 0$
+$\sum_{k=0}^{30} \left(2^{cnt_{k}[1] + cnt_{k}[0] - 1} \times 2^{k}\right).$
+\item Sum of Subset ANDs — 
+$\sum_{k=0}^{30} \left( \left(2^{cnt_{k}[1]} - 1\right) \times 2^{k} \right).$
+\item Sum of Subset ORs — \\
+$\sum_{k=0}^{30} \left( \left(2^{n} - 2^{cnt_{k}[0]}\right) \times 2^{k} \right).$
+\item Sum of subarray XORs — Convert to prefix xor, then solve for pairs.
+\end{itemize}
+}
+
+
+\subsection{\small Probability and Expected Value  \scriptsize}
+\inputminted[breaklines, breakanywhere]{c++}{_minted_files/96a3a8e8_16-Probability_and_Expected_Value.cpp}
+
+\vspace{-5.5mm}
+{\small
+\begin{itemize}
+\item Expected value: $E = \sum_{i=1}^{n} P_i \cdot i$
+\item Variance: $V(x) = E(x^2) - \{E(x)\}^2$
+\item To get two consecutive heads, what is the expected number of tosses?
+\includegraphics[width=\linewidth]{images/expected_value_1.png}
+\item To get $n$ heads, what is the expected number of tosses? Let’s define: to get $n$ heads, we need to toss $E(n)$ times. Now — I can get a head; I need to toss $E(n-1)$ more times, or if I get a tail; I need to toss $E(n)$ times. So, the recurrence is: $E(n) = 0.5 \cdot (1 + E(n-1)) + 0.5 \cdot (1 + E(n))$
+\includegraphics[width=\linewidth]{images/expected_value_2.png}
+\end{itemize}
+}
+
+
